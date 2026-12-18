@@ -1,4 +1,4 @@
---// SUPER POTATO MODE - 70% GRAPHICS REMOVAL
+--// SUPER POTATO MODE - 60% GRAPHICS REMOVAL
 local Lighting = game:GetService("Lighting")
 local Workspace = game:GetService("Workspace")
 local Terrain = Workspace:FindFirstChildOfClass("Terrain")
@@ -20,23 +20,20 @@ local function Optimize(obj)
     elseif obj:IsA("Explosion") then
         obj.Visible = false
 
-    -- Xóa decal và texture (chiếm tài nguyên lớn)
-    elseif obj:IsA("Decal") or obj:IsA("Texture") then
-        obj:Destroy()
-
-    -- Xóa kết cấu bề mặt của MeshPart, hạ cấp thành nhựa phẳng
+    -- Hạ cấp MeshPart: xóa TextureID, chuyển thành nhựa phẳng, tắt phản chiếu và bóng đổ
     elseif obj:IsA("MeshPart") then
         obj.TextureID = ""
         obj.Material = Enum.Material.SmoothPlastic
         obj.Reflectance = 0
         obj.CastShadow = false
 
-    -- Hạ cấp vật liệu của BasePart, tắt bóng đổ
+    -- Hạ cấp BasePart: chuyển thành nhựa phẳng, tắt phản chiếu và bóng đổ
     elseif obj:IsA("BasePart") then
         obj.Material = Enum.Material.SmoothPlastic
         obj.Reflectance = 0
         obj.CastShadow = false
     end
+    -- Lưu ý: Decal và Texture được giữ lại (không xóa), đây là điểm khác biệt so với phiên bản 70%
 end
 
 --// Quét và tối ưu hóa tất cả đối tượng trong Workspace
@@ -56,11 +53,10 @@ local function InitialScan()
     Lighting.EnvironmentDiffuseScale = 0
     Lighting.EnvironmentSpecularScale = 0
 
-    -- Xóa các hiệu ứng hậu kỳ (chiếm GPU)
+    -- Xóa một phần hiệu ứng hậu kỳ (giữ lại ColorCorrectionEffect)
     for _, v in ipairs(Lighting:GetChildren()) do
         if v:IsA("BlurEffect")
         or v:IsA("BloomEffect")
-        or v:IsA("ColorCorrectionEffect")
         or v:IsA("DepthOfFieldEffect")
         or v:IsA("SunRaysEffect") then
             v:Destroy()
@@ -91,4 +87,4 @@ pcall(function()
     settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
 end)
 
-print("✅ Đã xóa khoảng 70% đồ họa và tối ưu hóa hoàn tất")
+print("✅ Đã xóa khoảng 60% đồ họa và tối ưu hóa hoàn tất") 
